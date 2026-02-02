@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  cursor: default;
+}
+
+/* Floating teddy background */
+.teddy-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("nailong.png");
+  background-size: 100px;
+  background-repeat: repeat;
+  opacity: 0.15;
+  animation: moveTeddy 40s linear infinite;
+  z-index: 0;
+}
+
+@keyframes moveTeddy {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 800px; }
+}
+
+/* Invitation card */
+.container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  background: rgba(255,255,255,0.95);
+  padding: 30px 40px;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  width: 350px;
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Header */
+h1 {
+  color: #ff4d6d;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* Buttons container */
+.buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 15px;
+  position: relative;
+  height: 50px;
+}
+
+/* YES button */
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* NO button free moving */
+#noBtn {
+  background: #eee;
+  color: #333;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: not-allowed;
+
+  position: absolute;
+  left: 120px;
+  top: 0;
+  transition: left 0.3s ease, top 0.3s ease;
+  z-index: 9999;
+}
+
+/* Message */
+.message {
+  font-size: 18px;
+  color: #ff4d6d;
+  margin-top: 15px;
+  display: none;
+  text-shadow: 1px 1px 2px #fff;
+}
+
+/* Retry prank */
+#retryBtn {
+  margin-top: 15px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+#prankMessage {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #ff4d6d;
+  display: none;
+}
+
+#prankMessage button {
+  margin-top: 10px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+/* Teddy overlay */
+#teddyOverlay {
+  position: fixed;
+  width: 200px;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  z-index: 999;
+  pointer-events: none;
+  display: none;
+  transition: transform 0.1s linear;
+}
+
+/* Hidden utility class */
+.hidden {
+  display: none;
+}
+
+/* Sparkles */
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 12px;
+}
